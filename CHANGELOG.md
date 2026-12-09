@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Wahoo KICKR integration, created from the Gladys JavaScript template.
+- Wahoo Cloud API client (OAuth refresh token kept under `/data`) and a "Wahoo last workout" device: name, duration, average power and average speed.
+- Scene trigger "New workout" (`workout_completed`), scene action "Refresh Wahoo workouts" (`refresh_workouts`) and dashboard widget "Last Wahoo workout" (`last_workout`).
+- "Test the Wahoo connection" button in the configuration.
+- Manifest texts and documentation in English, French, German and Spanish.
+- Cover image drawn for the integration.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, the Open-Meteo weather example and their scene, widget and configuration entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-wahoo-kickr/commits/main

@@ -3,177 +3,304 @@
   "type": "device",
   "name": "Wahoo KICKR",
   "description": {
-    "en": "Séances Wahoo",
-    "fr": "Intégration Wahoo KICKR pour Gladys Assistant.",
-    "de": "Wahoo KICKR-Integration für Gladys Assistant.",
-    "es": "Integración de Wahoo KICKR para Gladys Assistant."
+    "en": "Your Wahoo workouts from the cloud: last session stats and new-workout alerts.",
+    "fr": "Vos séances Wahoo depuis le cloud : stats de la dernière séance et alertes.",
+    "de": "Ihre Wahoo-Trainings aus der Cloud: Werte der letzten Einheit und Meldungen.",
+    "es": "Tus sesiones Wahoo desde la nube: datos de la última sesión y avisos."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-wahoo-kickr:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-wahoo-kickr/main/cover.png",
   "categories": ["leisure"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an app on the Wahoo developer portal, authorize it with your Wahoo account, then paste its client ID, client secret and the refresh token you obtained.",
+        "fr": "Créez une application sur le portail développeur Wahoo, autorisez-la avec votre compte Wahoo, puis collez son identifiant client, son secret client et le jeton de rafraîchissement obtenu.",
+        "de": "Erstellen Sie im Wahoo-Entwicklerportal eine App, autorisieren Sie sie mit Ihrem Wahoo-Konto und fügen Sie Client-ID, Client-Secret und das erhaltene Refresh-Token ein.",
+        "es": "Crea una aplicación en el portal de desarrolladores de Wahoo, autorízala con tu cuenta Wahoo y pega su ID de cliente, su secreto de cliente y el token de actualización obtenido."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://developers.wahooligan.com/",
+          "label": {
+            "en": "Wahoo developer portal",
+            "fr": "Portail développeur Wahoo",
+            "de": "Wahoo-Entwicklerportal",
+            "es": "Portal de desarrolladores de Wahoo"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Client ID of your Wahoo developer app.",
+        "fr": "Identifiant client de votre application développeur Wahoo.",
+        "de": "Client-ID Ihrer Wahoo-Entwickler-App.",
+        "es": "ID de cliente de tu aplicación de desarrollador de Wahoo."
+      },
+      "placeholder": {
+        "en": "e.g. aBcD1234",
+        "fr": "ex. aBcD1234",
+        "de": "z. B. aBcD1234",
+        "es": "p. ej. aBcD1234"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Client secret of your Wahoo developer app.",
+        "fr": "Secret client de votre application développeur Wahoo.",
+        "de": "Client-Secret Ihrer Wahoo-Entwickler-App.",
+        "es": "Secreto de cliente de tu aplicación de desarrollador de Wahoo."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
+      },
+      "description": {
+        "en": "Refresh token given by Wahoo when you authorized the app (scope workouts_read).",
+        "fr": "Jeton de rafraîchissement donné par Wahoo à l'autorisation de l'application (scope workouts_read).",
+        "de": "Refresh-Token, das Wahoo bei der Autorisierung der App ausgibt (Scope workouts_read).",
+        "es": "Token de actualización que da Wahoo al autorizar la aplicación (scope workouts_read)."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Wahoo cloud is read, in seconds (the Wahoo API is rate limited).",
+        "fr": "Fréquence de lecture du cloud Wahoo, en secondes (l'API Wahoo est limitée en débit).",
+        "de": "Wie oft die Wahoo-Cloud gelesen wird, in Sekunden (die Wahoo-API ist ratenbegrenzt).",
+        "es": "Frecuencia de lectura de la nube de Wahoo, en segundos (la API de Wahoo tiene límite)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Wahoo connection",
+        "fr": "Tester la connexion Wahoo",
+        "de": "Wahoo-Verbindung testen",
+        "es": "Probar la conexión con Wahoo"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "workout_completed",
+      "label": {
+        "en": "New workout",
+        "fr": "Nouvelle séance",
+        "de": "Neues Training",
+        "es": "Nueva sesión"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new workout showed up in your Wahoo account.",
+        "fr": "Une nouvelle séance est apparue dans votre compte Wahoo.",
+        "de": "Ein neues Training ist in Ihrem Wahoo-Konto erschienen.",
+        "es": "Ha aparecido una nueva sesión en tu cuenta Wahoo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Device", "fr": "Appareil", "de": "Gerät", "es": "Dispositivo" }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "workout_type_id",
+          "type": "number",
+          "label": {
+            "en": "Wahoo workout type ID",
+            "fr": "ID du type de séance Wahoo",
+            "de": "Wahoo-Trainingstyp-ID",
+            "es": "ID del tipo de sesión Wahoo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Workout name",
+            "fr": "Nom de la séance",
+            "de": "Name des Trainings",
+            "es": "Nombre de la sesión"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          }
+        },
+        {
+          "key": "power_avg",
+          "type": "number",
+          "label": {
+            "en": "Average power (W)",
+            "fr": "Puissance moyenne (W)",
+            "de": "Durchschnittsleistung (W)",
+            "es": "Potencia media (W)"
+          }
+        },
+        {
+          "key": "speed_avg_kmh",
+          "type": "number",
+          "label": {
+            "en": "Average speed (km/h)",
+            "fr": "Vitesse moyenne (km/h)",
+            "de": "Durchschnittsgeschwindigkeit (km/h)",
+            "es": "Velocidad media (km/h)"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Distanz (km)",
+            "es": "Distancia (km)"
+          }
+        },
+        {
+          "key": "calories",
+          "type": "number",
+          "label": { "en": "Calories", "fr": "Calories", "de": "Kalorien", "es": "Calorías" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_workouts",
+      "label": {
+        "en": "Refresh Wahoo workouts",
+        "fr": "Rafraîchir les séances Wahoo",
+        "de": "Wahoo-Trainings aktualisieren",
+        "es": "Actualizar sesiones Wahoo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Wahoo cloud now instead of waiting for the next refresh.",
+        "fr": "Lit le cloud Wahoo maintenant au lieu d'attendre le prochain rafraîchissement.",
+        "de": "Liest die Wahoo-Cloud jetzt, statt auf die nächste Aktualisierung zu warten.",
+        "es": "Lee la nube de Wahoo ahora en lugar de esperar a la próxima actualización."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Workout found",
+            "fr": "Séance trouvée",
+            "de": "Training gefunden",
+            "es": "Sesión encontrada"
+          }
+        },
+        {
+          "key": "is_new",
+          "type": "boolean",
+          "label": {
+            "en": "New since last announcement",
+            "fr": "Nouvelle depuis la dernière annonce",
+            "de": "Neu seit der letzten Meldung",
+            "es": "Nueva desde el último aviso"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Workout name",
+            "fr": "Nom de la séance",
+            "de": "Name des Trainings",
+            "es": "Nombre de la sesión"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "last_workout",
+      "label": {
+        "en": "Last Wahoo workout",
+        "fr": "Dernière séance Wahoo",
+        "de": "Letztes Wahoo-Training",
+        "es": "Última sesión Wahoo"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Duration, power and speed of the last workout, with a refresh button.",
+        "fr": "Durée, puissance et vitesse de la dernière séance, avec un bouton de rafraîchissement.",
+        "de": "Dauer, Leistung und Tempo des letzten Trainings, mit Aktualisieren-Knopf.",
+        "es": "Duración, potencia y velocidad de la última sesión, con botón de actualización."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }
