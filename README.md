@@ -1,6 +1,6 @@
 # Wahoo KICKR
 
-Séances Wahoo
+Your Wahoo workouts (KICKR and any workout synced to the Wahoo cloud) in Gladys: last-session stats, a trigger for each new workout, a refresh scene action and a dashboard widget. Cloud only, through the Wahoo Cloud API.
 
 _Intégration Wahoo KICKR pour Gladys Assistant._
 

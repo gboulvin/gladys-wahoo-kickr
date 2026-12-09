@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -201,4 +201,33 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the integration only uses the cloud transport', () => {
+  // The Wahoo API is an online service: no local channel, hence no
+  // GLADYS_PREFER_LOCAL preference to read.
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
+
+test('every multi-language text of the manifest carries en, fr, de and es', () => {
+  const missing = [];
+  const visit = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => visit(item, `${path}[${i}]`));
+    } else if (node && typeof node === 'object') {
+      if (typeof node.en === 'string') {
+        for (const lang of ['fr', 'de', 'es']) {
+          if (typeof node[lang] !== 'string' || node[lang] === '') {
+            missing.push(`${path}.${lang}`);
+          }
+        }
+      } else {
+        for (const [key, value] of Object.entries(node)) {
+          visit(value, `${path}.${key}`);
+        }
+      }
+    }
+  };
+  visit(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });

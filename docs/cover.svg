@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f1720"/>
+  <rect y="400" width="800" height="134" fill="#16212d"/>
+  <!-- trainer: flywheel, frame, legs -->
+  <g transform="translate(400 215)">
+    <circle r="105" fill="#1d2a38" stroke="#00a3e0" stroke-width="10"/>
+    <circle r="68" fill="none" stroke="#00a3e0" stroke-width="4" stroke-dasharray="14 12"/>
+    <circle r="22" fill="#00a3e0"/>
+    <path d="M0 0 L-95 -70 M0 0 L95 -70 M0 0 L0 105" stroke="#e6f6fd" stroke-width="3" opacity="0.25" fill="none"/>
+    <path d="M-30 105 L-95 175 M30 105 L95 175" stroke="#00a3e0" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M-120 176 H-70 M70 176 H120" stroke="#00a3e0" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <!-- power curve -->
+  <polyline points="60,380 140,350 220,365 300,320 380,340 460,290 540,312 620,262 700,280 740,250" fill="none" stroke="#ff6a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="740" cy="250" r="9" fill="#ff6a1a"/>
+  <text x="400" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Wahoo KICKR</text>
+  <text x="400" y="510" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#8fd6f3" text-anchor="middle">Gladys Assistant · Workouts</text>
+</svg>
